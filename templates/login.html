@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - EduToken</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --neon-blue: #00f2ff;
+        --neon-purple: #8a2be2;
+        --dark-bg: #06090f;
+        --card-bg: rgba(13, 17, 23, 0.9);
+      }
+
+      body {
+        background-color: var(--dark-bg);
+        margin: 0;
+        overflow: hidden;
+        font-family: "Rajdhani", sans-serif;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Background Animasi Partikel */
+      #particles-js {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+
+      .login-container {
+        position: relative;
+        z-index: 10;
+        padding: 5px;
+        border-radius: 25px;
+        background: linear-gradient(
+          45deg,
+          var(--neon-blue),
+          transparent,
+          var(--neon-purple),
+          transparent
+        );
+        background-size: 400% 400%;
+        animation: gradientBorder 10s ease infinite;
+      }
+
+      @keyframes gradientBorder {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .login-card {
+        background-color: var(--card-bg);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
+        width: 400px;
+        backdrop-filter: blur(15px);
+        animation: cardAppear 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(0, 242, 255, 0.2);
+      }
+
+      @keyframes cardAppear {
+        from {
+          opacity: 0;
+          transform: scale(0.8) translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      h3 {
+        font-family: "Orbitron", sans-serif;
+        color: var(--neon-blue);
+        font-weight: 700;
+        text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        animation: titleGlow 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes titleGlow {
+        from {
+          text-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+        }
+        to {
+          text-shadow: 0 0 25px rgba(0, 242, 255, 0.9);
+        }
+      }
+
+      label {
+        color: #8b949e;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 500;
+      }
+
+      .form-control {
+        background-color: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 14px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .form-control:focus {
+        background-color: rgba(0, 242, 255, 0.05);
+        border-color: var(--neon-blue);
+        color: white;
+        box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .btn-neon {
+        background: linear-gradient(90deg, #00f2ff, #8a2be2, #00f2ff);
+        background-size: 200% auto;
+        border: none;
+        color: white;
+        font-weight: 700;
+        padding: 15px;
+        border-radius: 12px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        transition: 0.5s;
+        position: relative;
+        font-family: "Orbitron", sans-serif;
+        font-size: 0.9rem;
+      }
+
+      .btn-neon:hover {
+        background-position: right center;
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(0, 242, 255, 0.6);
+        color: white;
+      }
+
+      .btn-neon:active {
+        transform: scale(0.98);
+      }
+
+      .crypto-float {
+        width: 70px;
+        margin-bottom: 25px;
+        animation: cryptoFloat 4s ease-in-out infinite;
+        filter: drop-shadow(0 0 15px var(--neon-blue));
+      }
+
+      @keyframes cryptoFloat {
+        0% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(10deg);
+        }
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+      }
+
+      .footer-text {
+        margin-top: 25px;
+        font-size: 0.8rem;
+        color: #484f58;
+        letter-spacing: 1px;
+      }
+
+      /* Scanning line effect */
+      .scanline {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 242, 255, 0.05) 50%),
+          linear-gradient(
+            90deg,
+            rgba(255, 0, 0, 0.02),
+            rgba(0, 255, 0, 0.01),
+            rgba(0, 0, 255, 0.02)
+          );
+        background-size:
+          100% 4px,
+          3px 100%;
+        pointer-events: none;
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="particles-js"></div>
+    <div class="scanline"></div>
+
+    <div class="login-container">
+      <div class="login-card text-center">
+        <img
+          src="https://cryptologos.cc/logos/ethereum-eth-logo.png"
+          class="crypto-float"
+          alt="ETH"
+        />
+        <h3 class="mb-4">EDUTOKEN</h3>
+        <form method="POST" action="/login">
+          <div class="text-start">
+            <label>Username</label>
+            <input
+              type="text"
+              name="username"
+              class="form-control"
+              placeholder="ID Pelajar Web3"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <div class="text-start">
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-neon w-100">
+            Inisialisasi Masuk
+          </button>
+        </form>
+        <div class="footer-text">
+          <small>MENYAMBUNGKAN KE BLOCKCHAIN...</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+      particlesJS("particles-js", {
+        particles: {
+          number: { value: 120, density: { enable: true, value_area: 800 } },
+          color: { value: "#00f2ff" },
+          shape: { type: "circle" },
+          opacity: {
+            value: 0.5,
+            random: true,
+            anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false },
+          },
+          size: { value: 3, random: true },
+          line_linked: {
+            enable: true,
+            distance: 150,
+            color: "#00f2ff",
+            opacity: 0.2,
+            width: 1,
+          },
+          move: {
+            enable: true,
+            speed: 2,
+            direction: "none",
+            random: true,
+            straight: false,
+            out_mode: "out",
+            bounce: false,
+            attract: { enable: true, rotateX: 600, rotateY: 1200 },
+          },
+        },
+        interactivity: {
+          detect_on: "canvas",
+          events: {
+            onhover: { enable: true, mode: "bubble" },
+            onclick: { enable: true, mode: "repulse" },
+            resize: true,
+          },
+          modes: {
+            bubble: {
+              distance: 250,
+              size: 6,
+              duration: 2,
+              opacity: 1,
+              speed: 3,
+            },
+            repulse: { distance: 200, duration: 0.4 },
+          },
+        },
+        retina_detect: true,
+      });
+    </script>
+  </body>
+</html>
